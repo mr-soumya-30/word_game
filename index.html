@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYPΞ_CRAFT // Neon Cyber Vortex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="galaxy-canvas"></canvas>
+
+    <div class="container" id="main-frame">
+        <header>
+            <div class="logo-group">
+                <div class="logo">TypΞ_Craft</div>
+                <div class="welcome-tag" id="welcome-banner">GUEST_MODE // NEON_IDLE</div>
+            </div>
+            <div class="stats">
+                <div>WORDS: <strong id="word-count">0/10</strong></div>
+                <div>SCORE: <strong id="score">0</strong></div>
+            </div>
+        </header>
+
+        <div class="game-area" id="game-area">
+            
+            <div class="screen" id="auth-screen">
+                <h1 class="menu-title">INITIALIZE IDENTITY</h1>
+                <p class="menu-subtitle">Sync hardware interface credentials with neon node core</p>
+                
+                <div class="input-group">
+                    <label class="label-text" for="username-input">Operator Key Token</label>
+                    <input type="text" id="username-input" class="input-field" placeholder="INPUT NAME..." maxlength="12" autocomplete="off">
+                </div>
+                
+                <button class="btn" style="width: 320px;" onclick="registerUser()">CONFIRM_IDENTITY</button>
+            </div>
+
+            <div class="screen hidden" id="menu-screen">
+                <h1 class="menu-title">SELECT CONFIGURATION</h1>
+                <p class="menu-subtitle">10 Cascade target nodes. Avoid structural crash leaks.</p>
+                <div class="difficulty-container">
+                    <button class="btn active" onclick="setDifficulty('easy')">Easy</button>
+                    <button class="btn" onclick="setDifficulty('medium')">Medium</button>
+                    <button class="btn" onclick="setDifficulty('hard')">Hard</button>
+                </div>
+                <button class="btn" style="width: 220px;" onclick="startGame()">START_SIMULATION</button>
+            </div>
+
+            <div class="screen hidden" id="end-screen">
+                <h1 class="menu-title">SESSION TERMINATED</h1>
+                <p class="menu-subtitle" id="final-stats">Evaluation report complete.</p>
+                <button class="btn" onclick="showMenu()">REBOOT SIMULATION</button>
+            </div>
+
+        </div>
+
+        <footer>
+            <input type="text" id="game-input" class="input-field" placeholder="AWAITING SYSTEM BOOT..." autocomplete="off" disabled>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

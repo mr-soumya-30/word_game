@@ -1,0 +1,268 @@
+:root {
+    --bg-color: #000000;
+    --panel-color: rgba(5, 12, 20, 0.85); /* Dark blue/cyan tint */
+    --border-color: #153b4a; /* Deep cyber cyan border */
+    --text-main: #dbefff; /* Pale cyan text */
+    --text-muted: #50809e; /* Muted steel blue text */
+    --accent-pink: #ff007f; /* Neon pink */
+    --accent-blue: #00f0ff; /* Electric cyan blue */
+    --glow: rgba(0, 240, 255, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    position: relative;
+}
+
+/* --- HYPNOTIC RANDOM CHAOTIC BLUE & PINK CANVAS --- */
+#galaxy-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- THE CORE DISPLAY --- */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 95%;
+    max-width: 850px;
+    height: 600px;
+    background: var(--panel-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 100px rgba(0, 240, 255, 0.1);
+    backdrop-filter: blur(12px);
+    transition: transform 0.1s ease;
+}
+
+/* --- SYSTEM SHOCK NEON PINK GLITCH STYLE --- */
+.glitch-active {
+    animation: terminalGlitch 0.25s linear infinite;
+    border-color: var(--accent-pink) !important;
+    box-shadow: 0 0 50px rgba(255, 0, 127, 0.4);
+}
+
+@keyframes terminalGlitch {
+    0% { transform: translate(3px, 2px) skewX(-2deg); filter: hue-rotate(-20deg) contrast(1.5); }
+    25% { transform: translate(-2px, -3px) skewX(4deg); filter: saturate(2); }
+    50% { transform: translate(-4px, 1px) skewX(-4deg); }
+    75% { transform: translate(2px, -2px) skewX(2deg); }
+    100% { transform: translate(-1px, 2px) skewX(0deg); }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+    height: 70px;
+    background: rgba(3, 10, 15, 0.7);
+}
+
+.logo-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+}
+
+.welcome-tag {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 3px;
+    text-transform: uppercase;
+}
+
+.welcome-tag span {
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--accent-blue);
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.stats div { color: var(--text-muted); }
+.stats strong { color: var(--text-main); }
+
+.game-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: rgba(2, 5, 10, 0.5);
+}
+
+.screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    background: rgba(4, 12, 18, 0.98);
+    z-index: 5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.menu-title {
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 15px var(--accent-blue);
+}
+
+.menu-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.input-group {
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 25px;
+}
+
+.label-text {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.btn:hover, .btn.active {
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-pink));
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+    border-color: #ffffff;
+}
+
+.difficulty-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+/* Words falling styling */
+.word {
+    position: absolute;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 4px 8px;
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--accent-blue);
+}
+
+.word .typed {
+    color: var(--accent-pink);
+    text-shadow: 0 0 8px var(--accent-pink);
+    text-decoration: line-through;
+}
+
+/* Explosion Particles setup */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: explode 0.45s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 18px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    background: rgba(3, 10, 15, 0.7);
+}
+
+.input-field {
+    background: #030a0f;
+    border: 1px solid var(--border-color);
+    color: #ffffff;
+    font-size: 1.2rem;
+    padding: 12px 20px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    outline: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.input-field:focus {
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+    background: #05141f;
+}
